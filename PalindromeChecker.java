@@ -1,38 +1,39 @@
 // Palindrome Checker App
-// UC9: Recursive Palindrome Checker
+// UC10: Case-Insensitive & Space-Ignored Palindrome
 
 public class PalindromeChecker{
 
-    // Recursive method to check palindrome
-    public static boolean isPalindrome(String text, int start, int end) {
-
-        // Base condition: if pointers cross or meet
-        if (start >= end) {
-            return true;
-        }
-
-        // If characters do not match
-        if (text.charAt(start) != text.charAt(end)) {
-            return false;
-        }
-
-        // Recursive call for next characters
-        return isPalindrome(text, start + 1, end - 1);
-    }
-
     public static void main(String[] args) {
 
-        // String to check
-        String text = "madam";
+        // Original string
+        String text = "A man a plan a canal Panama";
 
-        // Call recursive function
-        boolean result = isPalindrome(text, 0, text.length() - 1);
+        // Normalize string: remove spaces and convert to lowercase
+        String normalized = text.replaceAll("\\s+", "").toLowerCase();
+
+        // Convert to character array
+        char[] chars = normalized.toCharArray();
+
+        boolean isPalindrome = true;
+
+        int start = 0;
+        int end = chars.length - 1;
+
+        // Compare characters
+        while (start < end) {
+            if (chars[start] != chars[end]) {
+                isPalindrome = false;
+                break;
+            }
+            start++;
+            end--;
+        }
 
         // Print result
-        if (result) {
-            System.out.println("The string \"" + text + "\" is a Palindrome.");
+        if (isPalindrome) {
+            System.out.println("\"" + text + "\" is a Palindrome (ignoring spaces and case).");
         } else {
-            System.out.println("The string \"" + text + "\" is NOT a Palindrome.");
+            System.out.println("\"" + text + "\" is NOT a Palindrome.");
         }
     }
 }
