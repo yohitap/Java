@@ -1,36 +1,32 @@
 // Palindrome Checker App
-// UC6: Queue + Stack Based Palindrome Check
+// UC7: Deque-Based Optimized Palindrome Checker
 
+import java.util.Deque;
 import java.util.LinkedList;
-import java.util.Queue;
-import java.util.Stack;
 
 public class PalindromeChecker {
 
     public static void main(String[] args) {
 
         // String to check
-        String text = "level";
+        String text = "racecar";
 
-        // Create Stack and Queue
-        Stack<Character> stack = new Stack<>();
-        Queue<Character> queue = new LinkedList<>();
+        // Create Deque
+        Deque<Character> deque = new LinkedList<>();
 
-        // Push to stack and enqueue to queue
+        // Insert characters into deque
         for (int i = 0; i < text.length(); i++) {
-            char ch = text.charAt(i);
-            stack.push(ch);     // LIFO
-            queue.add(ch);      // FIFO
+            deque.addLast(text.charAt(i));
         }
 
         boolean isPalindrome = true;
 
-        // Compare dequeue (queue) with pop (stack)
-        for (int i = 0; i < text.length(); i++) {
-            char fromQueue = queue.remove(); // FIFO
-            char fromStack = stack.pop();    // LIFO
+        // Compare first and last characters
+        while (deque.size() > 1) {
+            char first = deque.removeFirst(); // front
+            char last = deque.removeLast();   // rear
 
-            if (fromQueue != fromStack) {
+            if (first != last) {
                 isPalindrome = false;
                 break;
             }
