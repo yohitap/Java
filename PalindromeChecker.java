@@ -1,79 +1,32 @@
 // Palindrome Checker App
-// UC8: Linked List Based Palindrome Checker
+// UC9: Recursive Palindrome Checker
 
-class Node {
-    char data;
-    Node next;
+public class PalindromeChecker{
 
-    Node(char data) {
-        this.data = data;
-        this.next = null;
-    }
-}
+    // Recursive method to check palindrome
+    public static boolean isPalindrome(String text, int start, int end) {
 
-public class PalindromeChecker {
-
-    // Function to reverse a linked list
-    public static Node reverse(Node head) {
-        Node prev = null;
-        Node current = head;
-        Node next = null;
-
-        while (current != null) {
-            next = current.next;
-            current.next = prev;
-            prev = current;
-            current = next;
-        }
-        return prev;
-    }
-
-    // Function to check palindrome
-    public static boolean isPalindrome(Node head) {
-
-        if (head == null || head.next == null)
+        // Base condition: if pointers cross or meet
+        if (start >= end) {
             return true;
-
-        Node slow = head;
-        Node fast = head;
-
-        // Find middle using fast & slow pointers
-        while (fast != null && fast.next != null) {
-            slow = slow.next;
-            fast = fast.next.next;
         }
 
-        // Reverse second half
-        Node secondHalf = reverse(slow);
-        Node firstHalf = head;
-
-        // Compare both halves
-        while (secondHalf != null) {
-            if (firstHalf.data != secondHalf.data) {
-                return false;
-            }
-            firstHalf = firstHalf.next;
-            secondHalf = secondHalf.next;
+        // If characters do not match
+        if (text.charAt(start) != text.charAt(end)) {
+            return false;
         }
 
-        return true;
+        // Recursive call for next characters
+        return isPalindrome(text, start + 1, end - 1);
     }
 
     public static void main(String[] args) {
 
-        String text = "level";
+        // String to check
+        String text = "madam";
 
-        // Convert string to linked list
-        Node head = new Node(text.charAt(0));
-        Node current = head;
-
-        for (int i = 1; i < text.length(); i++) {
-            current.next = new Node(text.charAt(i));
-            current = current.next;
-        }
-
-        // Check palindrome
-        boolean result = isPalindrome(head);
+        // Call recursive function
+        boolean result = isPalindrome(text, 0, text.length() - 1);
 
         // Print result
         if (result) {
