@@ -1,33 +1,36 @@
 // Palindrome Checker App
-// UC4: Character Array Based Palindrome Check
+// UC5: Stack-Based Palindrome Checker
+
+import java.util.Stack;
 
 public class PalindromeChecker {
 
     public static void main(String[] args) {
 
         // String to check
-        String text = "radar";
+        String text = "madam";
 
-        // Convert string to character array
-        char[] chars = text.toCharArray();
+        // Create stack
+        Stack<Character> stack = new Stack<>();
 
-        // Two-pointer variables
-        int start = 0;
-        int end = chars.length - 1;
+        // Push characters into stack
+        for (int i = 0; i < text.length(); i++) {
+            stack.push(text.charAt(i));
+        }
 
         boolean isPalindrome = true;
 
-        // Compare characters using two-pointer technique
-        while (start < end) {
-            if (chars[start] != chars[end]) {
+        // Pop characters and compare
+        for (int i = 0; i < text.length(); i++) {
+            char poppedChar = stack.pop();
+
+            if (text.charAt(i) != poppedChar) {
                 isPalindrome = false;
                 break;
             }
-            start++;
-            end--;
         }
 
-        // Display result
+        // Print result
         if (isPalindrome) {
             System.out.println("The string \"" + text + "\" is a Palindrome.");
         } else {
