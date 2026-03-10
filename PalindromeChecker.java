@@ -1,6 +1,8 @@
 // Palindrome Checker App
-// UC5: Stack-Based Palindrome Checker
+// UC6: Queue + Stack Based Palindrome Check
 
+import java.util.LinkedList;
+import java.util.Queue;
 import java.util.Stack;
 
 public class PalindromeChecker {
@@ -8,23 +10,27 @@ public class PalindromeChecker {
     public static void main(String[] args) {
 
         // String to check
-        String text = "madam";
+        String text = "level";
 
-        // Create stack
+        // Create Stack and Queue
         Stack<Character> stack = new Stack<>();
+        Queue<Character> queue = new LinkedList<>();
 
-        // Push characters into stack
+        // Push to stack and enqueue to queue
         for (int i = 0; i < text.length(); i++) {
-            stack.push(text.charAt(i));
+            char ch = text.charAt(i);
+            stack.push(ch);     // LIFO
+            queue.add(ch);      // FIFO
         }
 
         boolean isPalindrome = true;
 
-        // Pop characters and compare
+        // Compare dequeue (queue) with pop (stack)
         for (int i = 0; i < text.length(); i++) {
-            char poppedChar = stack.pop();
+            char fromQueue = queue.remove(); // FIFO
+            char fromStack = stack.pop();    // LIFO
 
-            if (text.charAt(i) != poppedChar) {
+            if (fromQueue != fromStack) {
                 isPalindrome = false;
                 break;
             }
