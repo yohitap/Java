@@ -1,27 +1,27 @@
-// Palindrome Checker Application
-// UC1: Application Entry & Welcome Message
+// Palindrome Checker App
+// UC2: Print a Hardcoded Palindrome Result
 
 public class PalindromeChecker {
 
-    // Application version
-    static String version = "1.0";
-
-    // Main method - entry point of the application
     public static void main(String[] args) {
 
-        // Display welcome message
-        System.out.println("====================================");
-        System.out.println("     WELCOME TO PALINDROME CHECKER  ");
-        System.out.println("====================================");
+        // Hardcoded string
+        String word = "madam";
 
-        // Display application details
-        System.out.println("Application Name : Palindrome Checker App");
+        // Reverse the string
+        String reversed = "";
 
-        // Message before moving to next use case
-        System.out.println("Application started successfully.");
-        System.out.println("Ready to check palindromes...");
-        System.out.println("------------------------------------");
+        for (int i = word.length() - 1; i >= 0; i--) {
+            reversed = reversed + word.charAt(i);
+        }
 
-        // Next use case or feature can be called here
+        // Check palindrome using if-else
+        if (word.equals(reversed)) {
+            System.out.println("The word \"" + word + "\" is a Palindrome.");
+        } else {
+            System.out.println("The word \"" + word + "\" is NOT a Palindrome.");
+        }
+
+        System.out.println("Program execution completed.");
     }
 }
