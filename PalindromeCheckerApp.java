@@ -1,22 +1,25 @@
 // Palindrome Checker App
-// UC12: Strategy Pattern for Palindrome Algorithms
+// UC13: Performance Comparison of Different Palindrome Algorithms
 
 import java.util.*;
 
-// Strategy Interface
-interface PalindromeStrategy {
-    boolean checkPalindrome(String text);
-}
+public class PalindromeCheckerApp{
 
-// Stack Strategy Implementation
-class StackStrategy implements PalindromeStrategy {
+    // Method 1: String Reverse Method
+    public static boolean reverseStringCheck(String text) {
+        String reversed = "";
+        for (int i = text.length() - 1; i >= 0; i--) {
+            reversed += text.charAt(i);
+        }
+        return text.equals(reversed);
+    }
 
-    public boolean checkPalindrome(String text) {
-
+    // Method 2: Stack Based Method
+    public static boolean stackCheck(String text) {
         Stack<Character> stack = new Stack<>();
 
-        for (int i = 0; i < text.length(); i++) {
-            stack.push(text.charAt(i));
+        for (char c : text.toCharArray()) {
+            stack.push(c);
         }
 
         for (int i = 0; i < text.length(); i++) {
@@ -24,20 +27,15 @@ class StackStrategy implements PalindromeStrategy {
                 return false;
             }
         }
-
         return true;
     }
-}
 
-// Deque Strategy Implementation
-class DequeStrategy implements PalindromeStrategy {
-
-    public boolean checkPalindrome(String text) {
-
+    // Method 3: Deque Based Method
+    public static boolean dequeCheck(String text) {
         Deque<Character> deque = new LinkedList<>();
 
-        for (int i = 0; i < text.length(); i++) {
-            deque.addLast(text.charAt(i));
+        for (char c : text.toCharArray()) {
+            deque.addLast(c);
         }
 
         while (deque.size() > 1) {
@@ -45,48 +43,43 @@ class DequeStrategy implements PalindromeStrategy {
                 return false;
             }
         }
-
         return true;
     }
-}
-
-// Context Class
-class PalindromeService {
-
-    private PalindromeStrategy strategy;
-
-    public PalindromeService(PalindromeStrategy strategy) {
-        this.strategy = strategy;
-    }
-
-    public boolean check(String text) {
-        return strategy.checkPalindrome(text);
-    }
-}
-
-// Main Application
-public class PalindromeCheckerApp {
 
     public static void main(String[] args) {
 
         String text = "racecar";
 
-        // Inject strategy at runtime
-        PalindromeService service = new PalindromeService(new StackStrategy());
+        // Reverse String Algorithm Timing
+        long start1 = System.nanoTime();
+        boolean r1 = reverseStringCheck(text);
+        long end1 = System.nanoTime();
 
-        boolean result = service.check(text);
+        // Stack Algorithm Timing
+        long start2 = System.nanoTime();
+        boolean r2 = stackCheck(text);
+        long end2 = System.nanoTime();
 
-        if (result) {
-            System.out.println("The string \"" + text + "\" is a Palindrome.");
-        } else {
-            System.out.println("The string \"" + text + "\" is NOT a Palindrome.");
-        }
+        // Deque Algorithm Timing
+        long start3 = System.nanoTime();
+        boolean r3 = dequeCheck(text);
+        long end3 = System.nanoTime();
 
-        // Change strategy dynamically
-        PalindromeService service2 = new PalindromeService(new DequeStrategy());
+        // Display results
+        System.out.println("Input String: " + text);
+        System.out.println();
 
-        boolean result2 = service2.check(text);
+        System.out.println("Reverse String Method Result: " + r1);
+        System.out.println("Execution Time: " + (end1 - start1) + " ns");
 
-        System.out.println("Using Deque Strategy: " + result2);
+        System.out.println();
+
+        System.out.println("Stack Method Result: " + r2);
+        System.out.println("Execution Time: " + (end2 - start2) + " ns");
+
+        System.out.println();
+
+        System.out.println("Deque Method Result: " + r3);
+        System.out.println("Execution Time: " + (end3 - start3) + " ns");
     }
 }
